@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema inteligente y automatizado para la creación de informes técnicos oficiales sobre promociones de juego online no autorizado para LOTBA.">
+    <title>Generador Inteligente de Informes - LOTBA</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styleheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-sphere sphere-1" id="glowSphere1"></div>
+        <div class="glow-sphere sphere-2" id="glowSphere2"></div>
+    </div>
+
+    <main class="app-container" id="appContainer">
+        <!-- Header -->
+        <header class="app-header" id="appHeader">
+            <div class="logo-container">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <div class="logo-text">
+                    <h1>LOTBA</h1>
+                    <span>Control de Juegos y Apuestas</span>
+                </div>
+            </div>
+            <div class="header-title">
+                <h2>Generador de Informes de Influencers</h2>
+                <p>Automatización de actas técnicas de juego online no autorizado</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-tabs">
+            <button type="button" class="tab-btn active" id="tabNewReport">
+                <i class="fa-solid fa-file-signature"></i> Nuevo Informe
+            </button>
+            <button type="button" class="tab-btn" id="tabHistory">
+                <i class="fa-solid fa-clock-rotate-left"></i> Historial de Informes
+            </button>
+        </nav>
+
+        <!-- Main Form -->
+        <form id="reportForm" class="report-form" enctype="multipart/form-data">
+            
+
+            <!-- SECTION 1: Origen de la Detección -->
+            <section class="form-card" id="cardDetection">
+                <div class="card-header">
+                    <div class="step-badge">1</div>
+                    <h3>Origen de la Detección</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="originType">Tipo de origen o encuadre legal</label>
+                        <select id="originType" name="origin_type" required>
+                            <option value="monitoreo">Monitoreo rutinario (Departamento de Planificación)</option>
+                            <option value="expediente">Nueva promoción vinculada a Expediente LOTBA</option>
+                            <option value="fiscalia">Nota de Fiscalía / Requerimiento FEJA</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Origin Fields -->
+                    <div id="originExpedienteFields" class="dynamic-fields hidden">
+                        <div class="form-group">
+                            <label for="expedienteCode">Código de Expediente (ej. EX-2024-42318762-GCABA-LOTBA)</label>
+                            <input type="text" id="expedienteCode" name="expediente_code" placeholder="EX-202X-XXXXXXXX-GCABA-LOTBA">
+                        </div>
+                    </div>
+
+                    <div id="originFiscaliaFields" class="dynamic-fields hidden">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="notaCode">Número de Nota (ej. NO-2026-16605961-GCABA-LOTBA)</label>
+                                <input type="text" id="notaCode" name="nota_code" placeholder="NO-202X-XXXXXXXX-GCABA-LOTBA">
+                            </div>
+                            <div class="form-group">
+                                <label for="fiscaliaCase">Caso de Fiscalía (ej. MPF01102109)</label>
+                                <input type="text" id="fiscaliaCase" name="fiscalia_case" placeholder="MPFXXXXXXXX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaRelevamiento">Fecha del Relevamiento</label>
+                            <input type="text" id="fechaRelevamiento" name="fecha_relevamiento" placeholder="8 de abril de 2026">
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="groupFechaDeteccion">
+                        <label for="fechaDeteccion">Fecha de detección de la promoción</label>
+                        <input type="text" id="fechaDeteccion" name="fecha_deteccion" required placeholder="10 de marzo de 2026">
+                    </div>
+                </div>
+            </#SECTION>
+            </section>
+
+            <!-- SECTION 2: Datos del Influencer -->
+            <section class="form-card" id="cardInfluencer">
+                <div class="card-header">
+                    <div class="step-badge">2</div>
+                    <h3>Datos del Influencer</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="influencerFullname">Nombre completo del Influencer</label>
+                            <input type="text" id="influencerFullname" name="influencer_fullname" required placeholder="Federica Riccio">
+                        </div>
+                        <div class="form-group">
+                            <label for="influencerHandle">Usuario de Instagram (ej. @kitarealg)</label>
+                            <input type="text" id="influencerHandle" name="influencer_handle" required placeholder="@kitarealg">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="influencerProfileUrl">URL del perfil de Instagram</label>
+                            <input type="url" id="influencerProfileUrl" name="influencer_profile_url" required placeholder="https://www.instagram.com/kitarealg/">
+                        </div>
+                        <div class="form-group">
+                            <label for="influencerGender">Género del Influencer (Corrige pronombres automáticamente)</label>
+                            <select id="influencerGender" name="influencer_gender" required>
+                                <option value="femenino">Femenino (la señora / usuaria)</option>
+                                <option value="masculino">Masculino (el señor / usuario)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="influencerFollowers">Cantidad de Seguidores (ej. 188.000)</label>
+                            <input type="text" id="influencerFollowers" name="influencer_followers" required placeholder="188.000">
+                        </div>
+                        <div class="form-group">
+                            <label for="influencerStatus">Estado de la Cuenta</label>
+                            <select id="influencerStatus" name="influencer_status" required>
+                                <option value="verificada">Cuenta Verificada (tilde azul)</option>
+                                <option value="no_verificada">Cuenta No Verificada</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Profile Screenshot Upload -->
+                    <div class="form-group" id="groupProfileImg">
+                        <label>Captura del perfil principal de Instagram</label>
+                        <div class="file-dropzone" id="dropzoneProfile" tabindex="0">
+                            <input type="file" id="profileImg" name="profile_img" accept="image/*" required class="file-input">
+                            <div class="dropzone-content">
+                                <i class="fa-regular fa-image drop-icon"></i>
+                                <p>Arrastra, haz clic para buscar, o coloca el cursor encima y presiona Ctrl+V para pegar captura del perfil</p>
+                                <span>Formatos recomendados: PNG, JPG</span>
+                            </div>
+                            <div class="preview-container hidden">
+                                <img src="" alt="Vista previa perfil" class="img-preview">
+                                <button type="button" class="btn-remove-file"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extra details for FEJA / Fiscalía Facebook vinculación -->
+                    <div id="facebookLinkToggle" class="form-group hidden checkbox-group">
+                        <label class="checkbox-label" for="hasFiscaliaExtraIntro">
+                            <input type="checkbox" id="hasFiscaliaExtraIntro" name="has_fiscalia_extra_intro">
+                            <span>¿El informe requiere vincular un perfil secundario de Facebook? (Estilo Kamila Franco)</span>
+                        </label>
+                    </div>
+
+                    <div id="facebookFields" class="dynamic-fields hidden">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="facebookProfileName">Nombre de perfil de Facebook</label>
+                                <input type="text" id="facebookProfileName" name="facebook_profile_name" placeholder="Kami Franco">
+                            </div>
+                            <div class="form-group">
+                                <label for="facebookProfileUrl">URL del perfil de Facebook</label>
+                                <input type="url" id="facebookProfileUrl" name="facebook_profile_url" placeholder="https://www.facebook.com/KamiFranco0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Captura del perfil principal de Facebook</label>
+                            <div class="file-dropzone" id="dropzoneFacebook" tabindex="0">
+                                <input type="file" id="facebookProfileImg" name="facebook_profile_img" accept="image/*" class="file-input">
+                                <div class="dropzone-content">
+                                    <i class="fa-regular fa-image drop-icon"></i>
+                                    <p>Arrastra, haz clic para buscar, o coloca el cursor encima y presiona Ctrl+V para pegar captura de Facebook</p>
+                                </div>
+                                <div class="preview-container hidden">
+                                    <img src="" alt="Vista previa Facebook" class="img-preview">
+                                    <button type="button" class="btn-remove-file"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Registro de Promociones Detectadas -->
+            <section class="form-card" id="cardPromotions">
+                <div class="card-header card-header-flex">
+                    <div class="step-badge">3</div>
+                    <h3>Promociones e Historias Publicadas</h3>
+                    <button type="button" id="btnAddPromotion" class="btn-action btn-add"><i class="fa-solid fa-plus"></i> Añadir Promoción</button>
+                </div>
+                
+                <div class="promotions-list" id="promotionsList">
+                    <!-- Promos are injected dynamically by JavaScript here -->
+                </div>
+            </section>
+
+            <!-- Submit Panel -->
+            <div class="submit-panel" id="submitPanel">
+                <button type="submit" id="btnSubmit" class="btn-primary">
+                    <i class="fa-solid fa-file-word"></i> Generar Acta Técnica en Word
+                </button>
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <span>Procesando datos e incrustando capturas de pantalla...</span>
+                </div>
+            </div>
+        </form>
+
+        <!-- History Section -->
+        <section id="historySection" class="history-container hidden">
+            <div class="history-search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="historySearchInput" placeholder="Buscar informe por nombre o usuario de influencer...">
+            </div>
+            
+            <div class="history-table-card">
+                <div class="history-table-wrapper">
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Influencer</th>
+                                <th>Usuario</th>
+                                <th>Nombre del Archivo</th>
+                                <th style="text-align: center; width: 220px;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer" id="mainFooter">
+        <p>&copy; 2026 Lotería de la Ciudad de Buenos Aires SE (LOTBA) | Control de Apuestas.</p>
+    </footer>
+
+    <!-- Floating Capture Inbox Widget -->
+    <button type="button" id="btnToggleInbox" class="btn-inbox-toggle" title="Ver capturas de la extensión">
+        <i class="fa-solid fa-inbox"></i>
+        <span class="inbox-badge hidden" id="inboxCounter">0</span>
+    </button>
+
+    <aside class="inbox-panel collapsed" id="inboxPanel">
+        <div class="inbox-header">
+            <h3><i class="fa-solid fa-inbox"></i> Capturas Recibidas</h3>
+            <button type="button" id="btnCloseInbox" class="btn-inbox-close">&times;</button>
+        </div>
+        <div class="inbox-body" id="inboxList">
+            <div class="inbox-empty">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <p>Esperando capturas...</p>
+                <span>Usa la extensión de Chrome para enviar perfiles e historias aquí.</span>
+            </div>
+        </div>
+        <div class="inbox-footer">
+            <button type="button" id="btnClearInbox" class="btn-action btn-clear-inbox">
+                <i class="fa-solid fa-broom"></i> Limpiar bandeja
+            </button>
+        </div>
+    </aside>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
